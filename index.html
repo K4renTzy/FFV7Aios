@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>FFV7A</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        :root {
+            --bg: #f2f5f9;
+            --card: #ffffff;
+            --accent: linear-gradient(90deg,#ff6b6b,#ff8ec0);
+            --muted: #6b7280;
+            --shadow: 0 6px 24px rgba(25,25,40,0.08);
+            --radius: 18px;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: #0b1220;
+            -webkit-font-smoothing: antialiased
+        }
+
+        .wrap {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            flex-shrink: 0;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: inset 0 -6px 18px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        input, select {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #e6e9ef;
+            background: #fbfdff;
+            font-size: 15px;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(10,20,40,0.02);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 6px 18px rgba(10,20,40,0.06);
+        }
+
+        .btn-launch {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #e6e9ef;
+            color: var(--muted);
+        }
+
+        .status {
+            font-size: 13px;
+            color: var(--muted);
+            padding: 10px;
+            border-radius: 10px;
+            background: #fbfdff;
+            border: 1px solid #f0f2f6
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        .split {
+            display: flex;
+            gap: 10px
+        }
+
+        .app-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(180deg,#ffffff,#fbfbff);
+            border: 1px solid #f0f2f6
+        }
+
+        .app-name {
+            font-weight: 800
+        }
+
+        footer {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 6px
+        }
+
+        @media (max-width:420px) {
+            .card {
+                border-radius: 16px;
+                padding: 16px
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="card" role="application" aria-label="FFV7A FOR IOS">
+            <div class="header">
+                <div class="icon">FF</div>
+                <div>
+                    <h1>Peluncur Free Fire (iOS)</h1>
+                    <div class="desc">MADE BY @27karentzy</div>
+                </div>
+            </div>
+
+            <div class="split">
+                <div class="app-preview" style="flex:1">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect rx='12' width='64' height='64' fill='%23ff6b6b'/><text x='50%' y='55%' font-size='24' font-family='Arial' text-anchor='middle' fill='white' font-weight='700'>FF</text></svg>" alt="icon" style="width:64px;height:64px;border-radius:12px;" />
+                    <div class="app-name">Free Fire</div>
+                    <div class="small">Publisher: Garena</div>
+                </div>
+
+                <div style="flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center">
+                    <div class="status" id="status">Status: Siap</div>
+                    <div class="hint">Jika aplikasi tidak terbuka, akan diarahkan ke App Store.</div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="username">Nama Pemain (opsional)</label>
+                <input id="username" placeholder="Player123" inputmode="text" />
+            </div>
+
+            <div class="field">
+                <label for="region">Region / Server (opsional)</label>
+                <select id="region">
+                    <option value="auto">Auto</option>
+                    <option value="asia">Asia</option>
+                    <option value="europe">Europe</option>
+                    <option value="america">America</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" id="settingsBtn">Pengaturan</button>
+                <button class="btn btn-launch" id="launchBtn">Buka Free Fire</button>
+            </div>
+
+            <div class="small" id="note">Catatan: Support All IOs.</div>
+
+            <footer>Tambahkan ke layar utama: Safari → Share → Add to Home Screen untuk pengalaman seperti aplikasi</footer>
+        </div>
+    </div>
+
+    <script>
+        // ---- Konfigurasi ----
+        // Ganti APP_STORE_ID dengan ID sebenarnya jika ingin mengarahkan ke App Store
+        const APP_STORE_ID = 'APP_STORE_ID';
+        // Skema URL/aplikasi (placeholder). Banyak aplikasi punya custom URL scheme berbeda — ganti jika tahu yang benar.
+        const APP_URL_SCHEME = 'freefire://';
+        // Fallback App Store URL (iOS)
+        const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+
+        // ---- Elemen ----
+        const launchBtn = document.getElementById('launchBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const statusEl = document.getElementById('status');
+        const usernameEl = document.getElementById('username');
+        const regionEl = document.getElementById('region');
+
+        // Utility: cek apakah kita di Safari iOS
+        function isIosSafari() {
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+            return isIOS && isSafari;
+        }
+
+        // Coba buka aplikasi lewat URL scheme, fallback ke App Store setelah timeout
+        function openAppWithFallback(schemeUrl, fallbackUrl) {
+            statusEl.textContent = 'Mencoba membuka aplikasi…';
+            const start = Date.now();
+            // create an iframe for older iOS fallback technique
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+
+            let didOpen = false;
+
+            // Method 1: window.location (best for modern)
+            try {
+                window.location = schemeUrl;
+                didOpen = true;
+            } catch (e) {
+                // ignore
+            }
+
+            // As extra: use iframe attempt (some iOS versions)
+            try {
+                iframe.src = schemeUrl;
+            } catch (e) { /* ignore */ }
+
+            // After delay, if user still on page, redirect to App Store
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+                const elapsed = Date.now() - start;
+                // If elapsed is short, likely app didn't open — redirect.
+                // Note: not 100% reliable due to browser differences.
+                if (!document.hidden && elapsed < 2000) {
+                    statusEl.textContent = 'Tidak dapat membuka aplikasi — mengarahkan ke App Store…';
+                    // only redirect to App Store if APP_STORE_ID is filled
+                    if (APP_STORE_ID && APP_STORE_ID !== '1300146617') {
+                        window.location = fallbackUrl;
+                    } else {
+                        statusEl.textContent = 'Isi APP_STORE_ID di kode untuk mengarahkan ke App Store.';
+                        alert('Aplikasi gagal terdownload.');
+                    }
+                } else {
+                    statusEl.textContent = 'Aplikasi terdeteksi terdownload.';
+                }
+            }, 1600);
+        }
+
+        // Build scheme URL with optional params
+        function buildScheme() {
+            const username = encodeURIComponent(usernameEl.value.trim() || '');
+            const region = encodeURIComponent(regionEl.value || 'auto');
+            // contoh menambahkan parameter query — sesuaikan jika scheme mendukung
+            let url = APP_URL_SCHEME;
+            if (username || region) {
+                url += `?u=${username}&r=${region}`;
+            }
+            return url;
+        }
+
+        launchBtn.addEventListener('click', () => {
+            const scheme = buildScheme();
+        //
